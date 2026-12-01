@@ -17,6 +17,8 @@
             // mehet a módosítás
             $stmt = $pdo -> prepare("UPDATE people SET name = :name, age = :age WHERE id = :id");
             $stmt -> execute(["name" => $name, "age" => $age, "id" => $id]);
+            header("location: index.php");
+            exit();
         }
     }
 ?>

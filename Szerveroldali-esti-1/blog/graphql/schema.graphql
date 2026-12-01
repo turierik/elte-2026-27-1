@@ -56,3 +56,14 @@ type Post {
     likes: [User!]!
     length: Int!
 }
+
+type Mutation {
+    createPostv1(title: String!, content: String!, user_id: ID!): Post!
+    createPostv2(input: CreatePostInput! @spread): Post! @create
+}
+
+input CreatePostInput {
+    title: String!   @rules(apply: ["required", "string", "min:3", "max:64"])
+    content: String! @rules(apply: ["required", "string", "min:3"])
+    user_id: ID!     @rules(apply: ["required", "integer", "unique:users,id"])
+}
